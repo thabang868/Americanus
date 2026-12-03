@@ -1,0 +1,16 @@
+import React,{lazy} from 'react';
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter,Routes,Route,Link} from 'react-router-dom';
+import {AuthProvider} from './context/Auth';
+import {CartProvider} from './context/Cart';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+const Shop=lazy(()=>import('./pages/Shop'));
+const Tailoring=lazy(()=>import('./pages/Tailoring'));
+const Auth=lazy(()=>import('./pages/Auth'));
+const AuthCallback=lazy(()=>import('./pages/Auth').then(m=>({default:m.AuthCallback})));
+const Cart=lazy(()=>import('./pages/Cart'));
+const Orders=lazy(()=>import('./pages/Orders'));
+const Admin=lazy(()=>import('./pages/Admin'));
+import './styles.css';
+createRoot(document.getElementById('root')).render(<BrowserRouter><AuthProvider><CartProvider><Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="shop" element={<Shop/>}/><Route path="tailoring" element={<Tailoring/>}/><Route path="auth" element={<Auth/>}/><Route path="auth/callback" element={<AuthCallback/>}/><Route path="cart" element={<Cart/>}/><Route path="orders" element={<Orders/>}/><Route path="admin" element={<Admin/>}/><Route path="*" element={<section className="empty-state"><h1>This page has wandered off.</h1><Link to="/" className="button">Back home</Link></section>}/></Route></Routes></CartProvider></AuthProvider></BrowserRouter>);

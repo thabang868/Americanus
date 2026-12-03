@@ -1,0 +1,6 @@
+import {useEffect,useState} from 'react';
+import {Link,useSearchParams} from 'react-router-dom';
+import {api} from '../lib/api';
+import {useAuth} from '../context/Auth';
+import OrderCard from '../components/OrderCard';
+export default function Orders(){const {session}=useAuth(),[orders,setOrders]=useState([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[params]=useSearchParams();useEffect(()=>{if(session)api('/orders').then(setOrders).catch(e=>setError(e.message)).finally(()=>setLoading(false));},[session]);return <section className="section"><div className="page-heading"><span className="eyebrow">WITH YOU, EVERY STEP</span><h1>Your orders.</h1><p>From our collection to your doorstep.</p></div>{params.has('placed')&&<div className="success-box">Your order is in. Our team has been notified and will review it shortly.</div>}{!session?<div className="empty-state"><h2>Your orders, all together.</h2><Link to="/auth" className="button">Sign in to see your orders</Link></div>:error?<div className="error-box" role="alert">{error}</div>:loading?<p>Loading your orders…</p>:orders.length?orders.map(o=><OrderCard key={o.id} order={o}/>):<div className="empty-state"><h2>Your story starts with a first order.</h2><Link to="/shop" className="button">Explore the collection</Link></div>}</section>;}
